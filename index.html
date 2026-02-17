@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE VISUELS | Portfolio Vidéaste</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-color: #e50914; /* Rouge Netflix/Youtube */
+            --bg-color: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-color: #ffffff;
+            --text-muted: #b3b3b3;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .btn, .nav-link, .logo {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rec-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-color);
+        }
+
+        .btn-cta {
+            background-color: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            color: var(--primary-color);
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #b20710;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: black;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio {
+            padding: 5rem 5%;
+            background-color: var(--bg-color);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--text-color);
+            color: var(--text-color);
+            background-color: #333;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .play-icon {
+            transform: scale(1);
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-info {
+            transform: translateY(0);
+        }
+
+        .project-category {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 5rem 5%;
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-color);
+            padding: 2.5rem;
+            border: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            padding: 5rem 5%;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1.5;
+            min-width: 300px;
+            background-color: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 8px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border: 1px solid #333;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 2rem 5%;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            background-color: black;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-size: cover;
+        }
+
+        .modal-details {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Pour simplifier, on cache le menu sur mobile ici */
+            .mobile-menu-btn { display: block; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .contact-container { flex-direction: column; }
+            
+            /* Menu Mobile simple pour la démo */
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: #000;
+                padding: 2rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="rec-dot"></div>
+            LUMIÈRE VISUELS
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#contact" class="btn-cta">RÉSERVER</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="accueil">
+        <div class="hero-content">
+            <span class="hero-subtitle">RÉALISATION & PRODUCTION VIDÉO</span>
+            <h1 class="hero-title">CRÉER L'INOUBLIABLE</h1>
+            <p class="hero-text">Capturer l'essence de chaque instant avec une vision cinématographique unique. Clips, Publicités, Événements.</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary"><i class="fas fa-play"></i> VOIR SHOWREEL</a>
+                <a href="#contact" class="btn btn-outline">ME CONTACTER</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>PROJETS RÉCENTS</h2>
+                <p>Découvrez une sélection de mes meilleures réalisations.</p>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tout</button>
+                <button class="filter-btn" data-filter="commercial">Commercial</button>
+                <button class="filter-btn" data-filter="mariage">Mariage</button>
+                <button class="filter-btn" data-filter="clip">Clips</button>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <!-- Projet 1 -->
+            <div class="project-card" data-category="commercial" onclick="openModal('Neon City', 'Publicité Nike Store', 'Commercial', 'https://images.unsplash.com/photo-1555664424-778a69032054?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1555664424-778a69032054?q=80&w=1000&auto=format&fit=crop" alt="Project 1" class="project-img">
+                <div class="project-overlay">
+                    <i class="fas fa-play-circle play-icon"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Commercial</span>
+                    <h3 class="project-title">Neon City</h3>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="project-card" data-category="mariage" onclick="openModal('Sarah & Thomas', 'Mariage en Provence', 'Mariage', 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1000&auto=format&fit=crop" alt="Project 2" class="project-img">
+                <div class="project-overlay">
+                    <i class="fas fa-play-circle play-icon"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Mariage</span>
+                    <h3 class="project-title">Sarah & Thomas</h3>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            <div class="project-card" data-category="clip" onclick="openModal('Urban Rhythm', 'Clip pour DJ K-Loud', 'Clip Musical', 'https://images.unsplash.com/photo-1514525253440-b393452e8d26?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?q=80&w=1000&auto=format&fit=crop" alt="Project 3" class="project-img">
+                <div class="project-overlay">
+                    <i class="fas fa-play-circle play-icon"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Clip Musical</span>
+                    <h3 class="project-title">Urban Rhythm</h3>
+                </div>
+            </div>
+
+            <!-- Projet 4 -->
+            <div class="project-card" data-category="commercial" onclick="openModal('Alpine Escape', 'Campagne Travel Agency', 'Commercial', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop" alt="Project 4" class="project-img">
+                <div class="project-overlay">
+                    <i class="fas fa-play-circle play-icon"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Commercial</span>
+                    <h3 class="project-title">Alpine Escape</h3>
+                </div>
+            </div>
+
+             <!-- Projet 5 -->
+             <div class="project-card" data-category="mariage" onclick="openModal('Golden Hour', 'Séance Couple', 'Mariage', 'https://images.unsplash.com/photo-1511285560982-1351cdeb9821?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1511285560982-1351cdeb9821?q=80&w=1000&auto=format&fit=crop" alt="Project 5" class="project-img">
+                <div class="project-overlay">
+                    <i class="fas fa-play-circle play-icon"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Mariage</span>
+                    <h3 class="project-title">Golden Hour</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="section-title" style="text-align: center;">
+            <h2>CE QUE JE PROPOSE</h2>
+            <p>Une expertise technique complète de la pré-production à la livraison finale.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-video service-icon"></i>
+                <h3 class="service-title">RÉALISATION</h3>
+                <p class="service-desc">Tournage multicaméra 4K/6K. Gestion de la lumière, du cadrage et de la direction artistique sur le set.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-laptop-code service-icon"></i>
+                <h3 class="service-title">MONTAGE & ÉTALONNAGE</h3>
+                <p class="service-desc">Post-production dynamique. Color grading professionnel pour donner un look cinéma à vos images.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-plane service-icon"></i>
+                <h3 class="service-title">DRONE & FPV</h3>
+                <p class="service-desc">Prises de vues aériennes spectaculaires. Pilote certifié pour capturer vos projets sous un nouvel angle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>TRAVAILLONS ENSEMBLE</h2>
+            <p>Vous avez un projet en tête ? Discutons-en.</p>
+        </div>
+
+        <div class="contact-container" style="margin-top: 3rem;">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p style="color: #999;">contact@lumiere-visuels.fr</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p style="color: #999;">+33 6 00 00 00 00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fab fa-instagram"></i></div>
+                    <div>
+                        <h4>Instagram</h4>
+                        <p style="color: #999;">@lumiere_visuels</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message envoyé (simulation) !');">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="VOTRE NOM" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="VOTRE EMAIL" required>
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>TYPE DE PROJET</option>
+                        <option>Clip Musical</option>
+                        <option>Mariage</option>
+                        <option>Publicité</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" placeholder="VOTRE MESSAGE"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ENVOYER LE MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Lumière Visuels. Tous droits réservés.</p>
+    </footer>
+
+    <!-- MODAL VIDEO -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="video-container">
+                <!-- Ici c'est une image pour la démo, mais on mettrait un iframe Youtube -->
+                <div class="video-placeholder" id="modalImage" style="background-image: url('');">
+                    <i class="fas fa-play-circle" style="font-size: 5rem; color: var(--primary-color);"></i>
+                </div>
+            </div>
+            <div class="modal-details">
+                <h3 class="modal-title" id="modalTitle">Titre du Projet</h3>
+                <div class="modal-meta">
+                    <span id="modalClient">Client: Nom</span>
+                    <span id="modalCategory">Catégorie: Type</span>
+                </div>
+                <p style="color: #aaa;">Description courte du projet. Cliquez sur le bouton de lecture pour lancer la vidéo (simulation).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- NAVBAR SCROLL EFFECT ---
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- MOBILE MENU ---
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // --- FILTERING ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all btns
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked btn
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projects.forEach(project => {
+                    if (filterValue === 'all' || project.getAttribute('data-category') === filterValue) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- MODAL LOGIC ---
+        const modal = document.getElementById('videoModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalClient = document.getElementById('modalClient');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalImage = document.getElementById('modalImage');
+
+        function openModal(title, client, category, imageUrl) {
+            modal.style.display = 'flex';
+            modalTitle.innerText = title;
+            modalClient.innerText = "Client: " + client;
+            modalCategory.innerText = category;
+            modalImage.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${imageUrl}')`;
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal if clicked outside content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+
